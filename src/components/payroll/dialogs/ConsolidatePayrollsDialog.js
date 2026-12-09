@@ -130,13 +130,14 @@ function ConsolidatePayrollsDialog({
         return;
       }
 
-      coreAlert(
-        formatMessage('payroll.consolidation.createSuccess.title'),
-        formatMessageWithValues('payroll.consolidation.createSuccess.message', {
+      coreAlert({
+        title: formatMessage('payroll.consolidation.createSuccess.title'),
+        message: formatMessageWithValues('payroll.consolidation.createSuccess.message', {
           district: district?.name || district?.label
             || formatMessage('payroll.consolidation.selectedDistrict'),
         }),
-      );
+        severity: 'success',
+      });
       setOpen(false);
       setSelected([]);
     } catch {
