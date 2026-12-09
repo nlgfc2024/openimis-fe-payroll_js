@@ -76,3 +76,9 @@ loaded from the backend and must not be deleted before being used. Note that
 is configured, as the field remains visible and editable. Payment cycle and
 valid-from/to dates remain visible and required. Omitting these settings
 preserves the existing form and list behavior.
+
+The payroll's valid-from/to dates are read-only: they are filled from the
+selected payment cycle's start and end dates (the backend also copies them from
+the cycle). The cycle picker only offers cycles that fall within the selected
+payment plan's validity, and changing the plan clears a cycle that is outside
+the new plan's validity.
