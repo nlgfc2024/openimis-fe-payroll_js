@@ -5,6 +5,7 @@ import {
 } from '@material-ui/core';
 import {
   Autocomplete,
+  coreAlert,
   PublishedComponent,
   SearcherActionButton,
   showPageFeedback,
@@ -25,6 +26,7 @@ const EMPTY_UUID = '00000000-0000-0000-0000-000000000000';
 
 function ConsolidatePayrollsDialog({
   createConsolidatedPayroll,
+  coreAlert,
   showPageFeedback,
   waitForMutation: waitForMutationStatus,
   buttonClassName,
@@ -128,13 +130,13 @@ function ConsolidatePayrollsDialog({
         return;
       }
 
-      showPageFeedback({
-        severity: 'success',
+      coreAlert({
         title: formatMessage('payroll.consolidation.createSuccess.title'),
         message: formatMessageWithValues('payroll.consolidation.createSuccess.message', {
           district: district?.name || district?.label
             || formatMessage('payroll.consolidation.selectedDistrict'),
         }),
+        severity: 'success',
       });
       setOpen(false);
       setSelected([]);
@@ -285,7 +287,9 @@ function ConsolidatePayrollsDialog({
             {formatMessage('payroll.summary.close')}
           </Button>
           <Button
+            variant="contained"
             color="primary"
+            startIcon={<AddIcon />}
             disabled={!selected.length || isCreating}
             onClick={create}
           >
@@ -300,6 +304,7 @@ function ConsolidatePayrollsDialog({
 }
 export default connect(null, (dispatch) => bindActionCreators({
   createConsolidatedPayroll,
+  coreAlert,
   showPageFeedback,
   waitForMutation,
 }, dispatch))(ConsolidatePayrollsDialog);
