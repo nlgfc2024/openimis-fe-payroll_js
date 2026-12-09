@@ -350,7 +350,15 @@ function PayrollPage({
       setReadOnly(payroll?.id);
       if (isPayrollFromFailedInvoices) {
         setEditedPayroll({
-          ...payroll, id: null, name: null, paymentCycle: null, status: null, fromFailedInvoicesPayrollId: payroll?.id,
+          ...payroll,
+          id: null,
+          name: null,
+          paymentCycle: null,
+          // The new payroll takes its dates from the cycle chosen for it.
+          dateValidFrom: null,
+          dateValidTo: null,
+          status: null,
+          fromFailedInvoicesPayrollId: payroll?.id,
         });
       } else {
         setEditedPayroll(payroll);
