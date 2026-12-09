@@ -63,7 +63,7 @@ const PAYROLL_BENEFIT_CONSUMPTION_PROJECTION = () => [
   'id',
   // eslint-disable-next-line max-len
   'benefit{id,isDeleted,jsonExt,dateCreated,dateUpdated,dateValidFrom,dateValidTo,id,code,individual {firstName, lastName},gender,accountNumber,accountName,bank,benefitAttachment {bill {id, code, terms, datePayed}},hasReceipt,receipt,photo,amount,withdrawalFee,withdrawalFeeError,amountToPay,type,status,dateDue}',
-  'payroll {id, name, status, paymentCycle {code, startDate, endDate}, paymentMethod, benefitPlanNameCode}',
+  'payroll {id, name, status, paymentCycle {code, name, startDate, endDate}, paymentMethod, benefitPlanNameCode}',
 ];
 
 const BENEFIT_CONSUMPTION_SUMMARY_PROJECTION = () => [
@@ -81,9 +81,9 @@ const PAYROLL_PROJECTION = (modulesManager) => [
   'payrollType',
   'name',
   'paymentMethod',
-  'paymentPlan { code, id, name, benefitPlan }',
+  'paymentPlan { code, id, name, benefitPlan, dateValidFrom, dateValidTo }',
   `paymentPoint { ${PAYMENT_POINT_PROJECTION(modulesManager).join(' ')} }`,
-  'paymentCycle { code, startDate, endDate }',
+  'paymentCycle { code, name, startDate, endDate }',
   // eslint-disable-next-line max-len
   'benefitConsumption{id, status, code, dateDue, hasReceipt, receipt, amount, withdrawalFee, withdrawalFeeError, amountToPay, individual {firstName, lastName}, benefitAttachment{bill{id, code, terms, amountTotal}}}',
   'jsonExt',
@@ -98,9 +98,9 @@ const PAYROLL_SEARCHER_PROJECTION = (modulesManager) => [
   'payrollType',
   'name',
   'paymentMethod',
-  'paymentPlan { code, id, name, benefitPlan }',
+  'paymentPlan { code, id, name, benefitPlan, dateValidFrom, dateValidTo }',
   `paymentPoint { ${PAYMENT_POINT_PROJECTION(modulesManager).join(' ')} }`,
-  'paymentCycle { code, startDate, endDate }',
+  'paymentCycle { code, name, startDate, endDate }',
   'jsonExt',
   'status',
   'dateValidFrom',

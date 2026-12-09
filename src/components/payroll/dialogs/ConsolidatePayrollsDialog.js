@@ -57,7 +57,7 @@ function ConsolidatePayrollsDialog({
   const { data, isLoading, error } = useGraphqlQuery(
     `query ConsolidationCandidates($districtId: UUID!, $benefitPlanId: UUID!, $skipCandidates: Boolean!) {
       consolidationCandidates(districtId: $districtId, benefitPlanId: $benefitPlanId) @skip(if: $skipCandidates) {
-        id name paymentMethod paymentCycle { code } status
+        id name paymentMethod paymentCycle { code name } status
         benefitConsumption { id amount withdrawalFee amountToPay withdrawalFeeError }
       }
     }`,
@@ -243,7 +243,8 @@ function ConsolidatePayrollsDialog({
                   </TableCell>
                   <TableCell>{item.name}</TableCell>
                   <TableCell>
-                    {item.paymentCycle?.code
+                    {item.paymentCycle?.name
+                      || item.paymentCycle?.code
                       || formatMessage('payroll.reconciliationUpload.notAvailable')}
                   </TableCell>
                   <TableCell>
