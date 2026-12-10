@@ -18,8 +18,14 @@ const useStyles = makeStyles((theme) => ({
   page: theme.page,
   fab: theme.fab,
   button: {
-    margin: theme.spacing(1, 2, 1, 1),
-    whiteSpace: 'nowrap',
+    margin: theme.spacing(0.5),
+    maxWidth: '100%',
+    minWidth: 0,
+    whiteSpace: 'normal',
+    '& .MuiButton-label': {
+      whiteSpace: 'normal',
+      textAlign: 'center',
+    },
   },
 }));
 
