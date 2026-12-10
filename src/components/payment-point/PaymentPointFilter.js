@@ -5,6 +5,7 @@ import { FormControlLabel, Grid, Checkbox } from '@material-ui/core';
 import { makeStyles } from '@material-ui/styles';
 
 import {
+  SearchFilterOptions,
   TextInput,
   ControlledField,
   useModulesManager,
@@ -66,21 +67,6 @@ function PaymentPointFilter({
     <Grid container className={classes.form}>
       <ControlledField
         module="payroll"
-        id="PaymentPointFilter.location"
-        field={(
-          <Grid xs={12}>
-            <PublishedComponent
-              pubRef="location.DetailedLocationFilter"
-              withNull
-              filters={filters}
-              onChangeFilters={onChangeFilters}
-              anchor="parentLocation"
-            />
-          </Grid>
-          )}
-      />
-      <ControlledField
-        module="payroll"
         id="admin.PaymentPointManagerPicker"
         field={(
           <Grid className={classes.item} xs={3}>
@@ -110,9 +96,24 @@ function PaymentPointFilter({
       </Grid>
       <ControlledField
         module="payroll"
+        id="PaymentPointFilter.location"
+        field={(
+          <Grid item xs={12}>
+            <PublishedComponent
+              pubRef="location.DetailedLocationFilter"
+              withNull
+              filters={filters}
+              onChangeFilters={onChangeFilters}
+              anchor="parentLocation"
+            />
+          </Grid>
+        )}
+      />
+      <ControlledField
+        module="payroll"
         id="paymentPointFilter.isDeleted"
         field={(
-          <Grid xs={12} className={classes.item}>
+          <SearchFilterOptions>
             <FormControlLabel
               control={(
                 <Checkbox
@@ -126,11 +127,11 @@ function PaymentPointFilter({
                     },
                   ])}
                 />
-                )}
+              )}
               label={formatMessage('tooltip.isDeleted')}
             />
-          </Grid>
-          )}
+          </SearchFilterOptions>
+        )}
       />
     </Grid>
   );
