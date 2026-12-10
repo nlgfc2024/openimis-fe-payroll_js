@@ -128,6 +128,7 @@ function PayrollSearcherReconciled({
       tableTitle={formatMessageWithValues('payrollSearcher.results', { totalCount })}
       headers={headers}
       columnWidths={['16%', '19%', '11%', '18%', '18%', '18%']}
+      withHorizontalScroll
       itemFormatters={itemFormatters}
       sorts={sorts}
       rowsPerPageOptions={ROWS_PER_PAGE_OPTIONS}

@@ -126,6 +126,7 @@ function PayrollSearcherApproved({
       tableTitle={formatMessageWithValues('payrollSearcher.results', { totalCount })}
       headers={headers}
       columnWidths={['130px', '140px', '170px', '130px', '150px', '170px', '170px']}
+      withHorizontalScroll
       itemFormatters={itemFormatters}
       sorts={sorts}
       rowsPerPageOptions={ROWS_PER_PAGE_OPTIONS}
