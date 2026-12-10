@@ -198,6 +198,7 @@ function PayrollSearcher({
       tableTitle={formatMessageWithValues('payrollSearcher.results', { totalCount })}
       headers={headers}
       columnWidths={['20%', '20%', '16%', '16%', undefined, '112px']}
+      withHorizontalScroll
       itemFormatters={itemFormatters}
       sorts={sorts}
       rowsPerPageOptions={ROWS_PER_PAGE_OPTIONS}
