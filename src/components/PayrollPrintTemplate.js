@@ -1,168 +1,135 @@
-/* eslint-disable max-len */
 /* eslint-disable react/no-array-index-key */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable no-undef */
-import React, {
-  forwardRef,
-} from 'react';
-
-import { Divider } from '@material-ui/core';
+import React, { forwardRef } from 'react';
 import { makeStyles } from '@material-ui/styles';
 
-import {
-  useTranslations, useModulesManager,
-} from '@openimis/fe-core';
+import { useTranslations, useModulesManager } from '@openimis/fe-core';
 import { MODULE_NAME } from '../constants';
 
-const useStyles = makeStyles(() => ({
-  topHeader: {
-    display: 'flex',
-    justifyContent: 'start',
-    alignItems: 'center',
+const useStyles = makeStyles((theme) => ({
+  printContainer: {
     width: '100%',
-
-    '& img': {
-      minWidth: '250px',
-      maxWidth: '300px',
-      width: 'auto',
-      height: 'auto',
+    padding: theme.spacing(2),
+    color: theme.palette.text.primary,
+  },
+  title: {
+    margin: `0 0 ${theme.spacing(2)}px`,
+    fontSize: '18px',
+    fontWeight: 700,
+  },
+  table: {
+    width: '100%',
+    borderCollapse: 'collapse',
+    fontSize: '11px',
+    '& th': {
+      backgroundColor: theme.palette.primary.main,
+      color: theme.palette.primary.contrastText,
+      fontWeight: 700,
+      textAlign: 'left',
+    },
+    '& th, & td': {
+      border: `1px solid ${theme.palette.divider}`,
+      padding: theme.spacing(0.75),
+      verticalAlign: 'top',
+    },
+    '& tbody tr:nth-of-type(even)': {
+      backgroundColor: theme.palette.action.hover,
     },
   },
-  printContainer: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '20px',
-    fontWeight: '500',
+  numeric: {
+    textAlign: 'right',
+    whiteSpace: 'nowrap',
   },
-  date: {
-    fontSize: '16px',
+  participant: {
+    fontWeight: 600,
   },
-  detailsContainer: {
-    display: 'flex',
-    flexDirection: 'column',
-    padding: '12px',
-    width: '100%',
+  empty: {
+    textAlign: 'center',
+    padding: theme.spacing(3),
   },
-  detailRow: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: '4px',
-  },
-  detailName: {
-    fontWeight: '600',
-    fontSize: '16px',
-    textTransform: 'uppercase',
-  },
-  detailValue: {
-    fontWeight: '500',
-    backgroundColor: '#f5f5f5',
-    padding: '6px',
-    borderRadius: '8px',
-    fontSize: '15px',
-  },
-  containerPadding: {
-    padding: '32px',
-  },
-  dividerMargin: {
-    margin: '12px 0',
-  },
-  sectionTitle: {
-    fontWeight: '700',
-    fontSize: '18px',
-    textTransform: 'uppercase',
-    marginBottom: '12px',
+  '@media print': {
+    printContainer: {
+      padding: 0,
+    },
+    table: {
+      '& thead': {
+        display: 'table-header-group',
+      },
+      '& tr': {
+        breakInside: 'avoid',
+      },
+    },
   },
 }));
 
-const PayrollPrintTemplate = forwardRef(({ benefitConsumptions }, ref) => {
-  if (!benefitConsumptions) return null;
+const valueOrDash = (value) => value || '-';
+
+const PayrollPrintTemplate = forwardRef(({ benefitConsumptions = [] }, ref) => {
   const classes = useStyles();
   const modulesManager = useModulesManager();
   const { formatMessage, formatAmount } = useTranslations(MODULE_NAME, modulesManager);
 
+  const location = (benefitConsumption) => [
+    benefitConsumption.districtName,
+    benefitConsumption.traditionalAuthorityName,
+    benefitConsumption.groupVillageHeadName,
+  ].filter(Boolean).join(' / ');
+
   return (
     <div ref={ref} className={classes.printContainer}>
-      {benefitConsumptions.map((benefitConsumption, index) => (
-        <div key={index} className={classes.detailsContainer}>
-          <div className={classes.sectionTitle}>
-            {`Payment: ${benefitConsumption.code} - ${benefitConsumption.individual.firstName}, ${benefitConsumption.individual.lastName}`}
-          </div>
-          <div className={classes.detailRow}>
-            <div className={classes.detailName}>{formatMessage('payroll.benefitConsumption.individual.firstName')}</div>
-            <div className={classes.detailValue}>{benefitConsumption.individual.firstName}</div>
-          </div>
-          <div className={classes.detailRow}>
-            <div className={classes.detailName}>{formatMessage('payroll.benefitConsumption.individual.lastName')}</div>
-            <div className={classes.detailValue}>{benefitConsumption.individual.lastName}</div>
-          </div>
-          <div className={classes.detailRow}>
-            <div className={classes.detailName}>{formatMessage('payroll.benefitConsumption.code')}</div>
-            <div className={classes.detailValue}>{benefitConsumption.code}</div>
-          </div>
-          {[
-            ['district', benefitConsumption.districtName],
-            ['ta', benefitConsumption.traditionalAuthorityName],
-            ['gvh', benefitConsumption.groupVillageHeadName],
-            ['catchment', benefitConsumption.catchmentName],
-            ['projectName', benefitConsumption.projectName],
-            ['formNumber', benefitConsumption.formNumber],
-          ].map(([field, value]) => (
-            <div key={field} className={classes.detailRow}>
-              <div className={classes.detailName}>{formatMessage(`payroll.benefitConsumption.${field}`)}</div>
-              <div className={classes.detailValue}>{value || ''}</div>
-            </div>
-          ))}
-          <div className={classes.detailRow}>
-            <div className={classes.detailName}>{formatMessage('payroll.benefitConsumption.dateDue')}</div>
-            <div className={classes.detailValue}>{benefitConsumption.dateDue}</div>
-          </div>
-          <div className={classes.detailRow}>
-            <div className={classes.detailName}>{formatMessage('payroll.benefitConsumption.receipt')}</div>
-            <div className={classes.detailValue}>{benefitConsumption.receipt}</div>
-          </div>
-          <div className={classes.detailRow}>
-            <div className={classes.detailName}>{formatMessage('payroll.benefitConsumption.amount')}</div>
-            <div className={classes.detailValue}>{benefitConsumption.amount}</div>
-          </div>
-          <div className={classes.detailRow}>
-            <div className={classes.detailName}>{formatMessage('payroll.benefitConsumption.withdrawalFee')}</div>
-            <div className={classes.detailValue} title={benefitConsumption.withdrawalFeeError || ''}>
-              {benefitConsumption.withdrawalFee != null
-                ? formatAmount(benefitConsumption.withdrawalFee)
-                : benefitConsumption.withdrawalFeeError
-                  ? formatMessage('payroll.benefitConsumption.withdrawalFeeUnavailable')
-                  : ''}
-            </div>
-          </div>
-          <div className={classes.detailRow}>
-            <div className={classes.detailName}>{formatMessage('payroll.benefitConsumption.amountToPay')}</div>
-            <div className={classes.detailValue}>
-              {benefitConsumption.amountToPay != null ? formatAmount(benefitConsumption.amountToPay) : ''}
-            </div>
-          </div>
-          <div className={classes.detailRow}>
-            <div className={classes.detailName}>{formatMessage('payroll.benefitConsumption.type')}</div>
-            <div className={classes.detailValue}>{benefitConsumption.type}</div>
-          </div>
-          <div className={classes.detailRow}>
-            <div className={classes.detailName}>{formatMessage('payroll.benefitConsumption.status')}</div>
-            <div className={classes.detailValue}>{benefitConsumption.status}</div>
-          </div>
-          <div className={classes.detailRow}>
-            <div className={classes.detailName}>{formatMessage('payroll.benefitConsumption.paymentDate')}</div>
-            <div className={classes.detailValue}>
-              {!benefitConsumption.hasReceipt
-                ? ''
-                : benefitConsumption?.benefitAttachment[0]?.bill?.datePayed}
-            </div>
-          </div>
-          <Divider className={classes.dividerMargin} />
-        </div>
-      ))}
+      <h1 className={classes.title}>{formatMessage('payroll.paymentRegister.title')}</h1>
+      <table className={classes.table}>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>{formatMessage('payroll.paymentRegister.participant')}</th>
+            <th>{formatMessage('payroll.benefitConsumption.formNumber')}</th>
+            <th>{formatMessage('payroll.paymentRegister.location')}</th>
+            <th>{formatMessage('payroll.benefitConsumption.projectName')}</th>
+            <th>{formatMessage('payroll.benefitConsumption.dateDue')}</th>
+            <th className={classes.numeric}>{formatMessage('payroll.benefitConsumption.amount')}</th>
+            <th className={classes.numeric}>{formatMessage('payroll.benefitConsumption.withdrawalFee')}</th>
+            <th className={classes.numeric}>{formatMessage('payroll.benefitConsumption.amountToPay')}</th>
+            <th>{formatMessage('payroll.benefitConsumption.status')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {benefitConsumptions.length ? benefitConsumptions.map((benefitConsumption, index) => (
+            <tr key={benefitConsumption.id || index}>
+              <td>{index + 1}</td>
+              <td className={classes.participant}>
+                {valueOrDash([
+                  benefitConsumption.individual?.firstName,
+                  benefitConsumption.individual?.lastName,
+                ].filter(Boolean).join(' '))}
+              </td>
+              <td>{valueOrDash(benefitConsumption.formNumber)}</td>
+              <td>{valueOrDash(location(benefitConsumption))}</td>
+              <td>{valueOrDash(benefitConsumption.projectName)}</td>
+              <td>{valueOrDash(benefitConsumption.dateDue)}</td>
+              <td className={classes.numeric}>
+                {benefitConsumption.amount != null ? formatAmount(benefitConsumption.amount) : '-'}
+              </td>
+              <td className={classes.numeric}>
+                {benefitConsumption.withdrawalFee != null
+                  ? formatAmount(benefitConsumption.withdrawalFee)
+                  : '-'}
+              </td>
+              <td className={classes.numeric}>
+                {benefitConsumption.amountToPay != null
+                  ? formatAmount(benefitConsumption.amountToPay)
+                  : '-'}
+              </td>
+              <td>{valueOrDash(benefitConsumption.status)}</td>
+            </tr>
+          )) : (
+            <tr>
+              <td colSpan={10} className={classes.empty}>
+                {formatMessage('payroll.paymentRegister.empty')}
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
     </div>
   );
 });
