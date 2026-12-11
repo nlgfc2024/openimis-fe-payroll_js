@@ -51,3 +51,20 @@ export const isPaymentCycleWithinPaymentPlan = (paymentCycle, paymentPlan) => {
   const { validFrom, validTo } = getPaymentPlanValidity(paymentPlan);
   return (!validFrom || paymentCycle.startDate >= validFrom) && (!validTo || paymentCycle.endDate <= validTo);
 };
+
+// The enrolments the payroll's calculation did not pay, kept by the backend as
+// jsonExt.left_out = { count, items }: null when nobody was left out.
+export const getPayrollLeftOut = (jsonExt) => {
+  let data = jsonExt;
+  if (typeof data === 'string') {
+    try {
+      data = JSON.parse(data);
+    } catch {
+      return null;
+    }
+  }
+  const leftOut = data?.left_out;
+  const count = Number(leftOut?.count);
+  if (!Number.isFinite(count) || count <= 0) return null;
+  return { count, items: Array.isArray(leftOut.items) ? leftOut.items : [] };
+};
