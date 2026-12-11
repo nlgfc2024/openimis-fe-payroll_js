@@ -35,6 +35,7 @@ import {
   PAYROLL_CONFIG_MODULE,
 } from '../../utils/payroll-ui-config';
 import {
+  arePayrollDatesWithinPaymentCycle,
   getPaymentPlanBenefitPlanId,
   isPaymentPlanActive,
 } from '../../utils/payroll-utils';
@@ -383,7 +384,9 @@ function PayrollPage({
     return true;
   };
 
-  const canSave = () => !mandatoryFieldsEmpty() && (!readOnly || isPayrollFromFailedInvoices);
+  const canSave = () => !mandatoryFieldsEmpty()
+    && arePayrollDatesWithinPaymentCycle(editedPayroll)
+    && (!readOnly || isPayrollFromFailedInvoices);
 
   const handleSave = () => {
     createPayroll(
