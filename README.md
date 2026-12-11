@@ -28,6 +28,14 @@ In development mode, you can use `npm link` and `npm start` to continuously scan
 ## Other Modules Redux State Bindings
 
 
+## Left-out enrolments
+
+When a payroll's calculation leaves enrolments out (for example a tranche-two payroll
+whose tranche one is not reconciled yet, or someone with no time logged), the backend
+keeps them in the payroll's `jsonExt.left_out` (`{count, items}`). The payroll page then
+shows a collapsed section with the count; opening it lists each enrolment's beneficiary,
+project and reason. A payroll with nobody left out shows nothing extra.
+
 ## Configurations Options
 
 Payroll list columns and form fields can be hidden using the `controls` setting

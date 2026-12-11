@@ -339,5 +339,10 @@
   "payroll.gql_payroll_create_perms": "Payroll | Payroll Create",
   "payroll.gql_payroll_delete_perms": "Payroll | Payroll Delete",
   "payroll.gql_csv_reconciliation_search_perms": "Payroll | Csv Reconciliation Search",
-  "payroll.gql_csv_reconciliation_create_perms": "Payroll | Csv Reconciliation Create"
+  "payroll.gql_csv_reconciliation_create_perms": "Payroll | Csv Reconciliation Create",
+  "payroll.leftOut.title": "{count, plural, one {# enrolment was} other {# enrolments were}} left out of this payroll",
+  "payroll.leftOut.firstListed": "The first {shown} are listed.",
+  "payroll.leftOut.beneficiary": "Beneficiary",
+  "payroll.leftOut.project": "Project",
+  "payroll.leftOut.reason": "Reason"
 }
