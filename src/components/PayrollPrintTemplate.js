@@ -74,6 +74,14 @@ const PayrollPrintTemplate = forwardRef(({ benefitConsumptions = [] }, ref) => {
     benefitConsumption.groupVillageHeadName,
   ].filter(Boolean).join(' / ');
 
+  const withdrawalFee = (benefitConsumption) => {
+    if (benefitConsumption.withdrawalFee != null) return formatAmount(benefitConsumption.withdrawalFee);
+    if (benefitConsumption.withdrawalFeeError) {
+      return formatMessage('payroll.benefitConsumption.withdrawalFeeUnavailable');
+    }
+    return '-';
+  };
+
   return (
     <div ref={ref} className={classes.printContainer}>
       <h1 className={classes.title}>{formatMessage('payroll.paymentRegister.title')}</h1>
@@ -81,6 +89,7 @@ const PayrollPrintTemplate = forwardRef(({ benefitConsumptions = [] }, ref) => {
         <thead>
           <tr>
             <th>#</th>
+            <th>{formatMessage('payroll.benefitConsumption.code')}</th>
             <th>{formatMessage('payroll.paymentRegister.participant')}</th>
             <th>{formatMessage('payroll.benefitConsumption.formNumber')}</th>
             <th>{formatMessage('payroll.paymentRegister.location')}</th>
@@ -96,6 +105,7 @@ const PayrollPrintTemplate = forwardRef(({ benefitConsumptions = [] }, ref) => {
           {benefitConsumptions.length ? benefitConsumptions.map((benefitConsumption, index) => (
             <tr key={benefitConsumption.id || index}>
               <td>{index + 1}</td>
+              <td>{valueOrDash(benefitConsumption.code)}</td>
               <td className={classes.participant}>
                 {valueOrDash([
                   benefitConsumption.individual?.firstName,
@@ -109,10 +119,8 @@ const PayrollPrintTemplate = forwardRef(({ benefitConsumptions = [] }, ref) => {
               <td className={classes.numeric}>
                 {benefitConsumption.amount != null ? formatAmount(benefitConsumption.amount) : '-'}
               </td>
-              <td className={classes.numeric}>
-                {benefitConsumption.withdrawalFee != null
-                  ? formatAmount(benefitConsumption.withdrawalFee)
-                  : '-'}
+              <td className={classes.numeric} title={benefitConsumption.withdrawalFeeError || ''}>
+                {withdrawalFee(benefitConsumption)}
               </td>
               <td className={classes.numeric}>
                 {benefitConsumption.amountToPay != null
@@ -123,7 +131,7 @@ const PayrollPrintTemplate = forwardRef(({ benefitConsumptions = [] }, ref) => {
             </tr>
           )) : (
             <tr>
-              <td colSpan={10} className={classes.empty}>
+              <td colSpan={11} className={classes.empty}>
                 {formatMessage('payroll.paymentRegister.empty')}
               </td>
             </tr>
