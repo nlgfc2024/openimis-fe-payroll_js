@@ -12,6 +12,7 @@ import {
   withModulesManager,
 } from '@openimis/fe-core';
 import FilterDialog from './FilterDialog';
+import PayrollLeftOutPanel from './PayrollLeftOutPanel';
 import PayrollStatusPicker from './PayrollStatusPicker';
 import PaymentMethodPicker from '../../pickers/PaymentMethodPicker';
 import {
@@ -167,6 +168,7 @@ class PayrollHeadPanel extends FormPanel {
             benefitPlanId={effectiveBenefitPlanId}
           />
         )}
+        <PayrollLeftOutPanel jsonExt={payroll?.jsonExt} />
       </>
     );
   }
