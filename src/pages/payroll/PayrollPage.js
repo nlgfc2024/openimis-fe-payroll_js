@@ -35,6 +35,7 @@ import {
   PAYROLL_CONFIG_MODULE,
 } from '../../utils/payroll-ui-config';
 import {
+  arePayrollDatesWithinPaymentCycle,
   getPaymentPlanBenefitPlanId,
   isPaymentPlanActive,
 } from '../../utils/payroll-utils';
@@ -350,7 +351,15 @@ function PayrollPage({
       setReadOnly(payroll?.id);
       if (isPayrollFromFailedInvoices) {
         setEditedPayroll({
-          ...payroll, id: null, name: null, paymentCycle: null, status: null, fromFailedInvoicesPayrollId: payroll?.id,
+          ...payroll,
+          id: null,
+          name: null,
+          paymentCycle: null,
+          // The new payroll takes its dates from the cycle chosen for it.
+          dateValidFrom: null,
+          dateValidTo: null,
+          status: null,
+          fromFailedInvoicesPayrollId: payroll?.id,
         });
       } else {
         setEditedPayroll(payroll);
@@ -375,7 +384,9 @@ function PayrollPage({
     return true;
   };
 
-  const canSave = () => !mandatoryFieldsEmpty() && (!readOnly || isPayrollFromFailedInvoices);
+  const canSave = () => !mandatoryFieldsEmpty()
+    && arePayrollDatesWithinPaymentCycle(editedPayroll)
+    && (!readOnly || isPayrollFromFailedInvoices);
 
   const handleSave = () => {
     createPayroll(
@@ -395,7 +406,7 @@ function PayrollPage({
       <Form
         key={payrollUuid}
         module="payroll"
-        title={formatMessageWithValues('payrollPage.title', pageTitle(payroll))}
+        title={isEditingExistingPayroll ? 'payrollPage.title' : 'payrollPage.createTitle'}
         titleParams={pageTitle(payroll)}
         openDirty={isPayrollFromFailedInvoices ? true : !payrollUuid}
         benefitPlan={editedPayroll}
@@ -405,6 +416,9 @@ function PayrollPage({
         mandatoryFieldsEmpty={mandatoryFieldsEmpty}
         canSave={canSave}
         save={handleSave}
+        cancel={!isInTask ? back : null}
+        cancelButtonLabel="cancel"
+        saveButtonAlignment="right"
         HeadPanel={PayrollHeadPanel}
         Panels={[PayrollTab]}
         rights={rights}

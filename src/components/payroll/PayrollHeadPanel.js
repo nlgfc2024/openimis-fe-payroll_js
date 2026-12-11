@@ -14,7 +14,11 @@ import {
 import FilterDialog from './FilterDialog';
 import PayrollStatusPicker from './PayrollStatusPicker';
 import PaymentMethodPicker from '../../pickers/PaymentMethodPicker';
-import { getPaymentPlanBenefitPlan } from '../../utils/payroll-utils';
+import {
+  getPaymentPlanBenefitPlan,
+  getPaymentPlanValidity,
+  isPaymentCycleWithinPaymentPlan,
+} from '../../utils/payroll-utils';
 
 const styles = (theme) => ({
   tableTitle: theme.table.title,
@@ -24,7 +28,26 @@ const styles = (theme) => ({
   },
 });
 
+// A payroll's period defaults to its cycle's and may be narrowed within it
+// (the backend enforces this too).
+const paymentCycleDates = (paymentCycle) => ({
+  dateValidFrom: paymentCycle?.startDate ?? null,
+  dateValidTo: paymentCycle?.endDate ?? null,
+});
+
 class PayrollHeadPanel extends FormPanel {
+  onPaymentCycleChange = (paymentCycle) => this.updateAttributes({
+    paymentCycle,
+    ...paymentCycleDates(paymentCycle),
+  });
+
+  // A cycle outside the newly chosen plan's validity is dropped so it has to be picked again.
+  onPaymentPlanChange = (paymentPlan) => this.updateAttributes({
+    paymentPlan,
+    ...(!isPaymentCycleWithinPaymentPlan(this.state.data?.paymentCycle, paymentPlan)
+      && { paymentCycle: null, ...paymentCycleDates(null) }),
+  });
+
   render() {
     const {
       edited, classes, intl, readOnly, isPayrollFromFailedInvoices, benefitPlanId,
@@ -37,6 +60,7 @@ class PayrollHeadPanel extends FormPanel {
     );
 
     const benefitPlan = getPaymentPlanBenefitPlan(payroll?.paymentPlan);
+    const paymentPlanValidity = getPaymentPlanValidity(payroll?.paymentPlan);
     const effectiveBenefitPlanId = benefitPlanId || benefitPlan?.id;
     return (
       <>
@@ -47,7 +71,7 @@ class PayrollHeadPanel extends FormPanel {
                 pubRef="contributionPlan.PaymentPlanPicker"
                 required
                 filterLabels={false}
-                onChange={(paymentPlan) => this.updateAttribute('paymentPlan', paymentPlan)}
+                onChange={this.onPaymentPlanChange}
                 value={payroll?.paymentPlan}
                 readOnly={readOnly}
                 benefitPlanId={effectiveBenefitPlanId}
@@ -74,8 +98,10 @@ class PayrollHeadPanel extends FormPanel {
               required
               withPlaceholder
               filterLabels={false}
-              onChange={(paymentCycle) => this.updateAttribute('paymentCycle', paymentCycle)}
+              onChange={this.onPaymentCycleChange}
               value={payroll?.paymentCycle}
+              startDateFrom={paymentPlanValidity.validFrom}
+              endDateTo={paymentPlanValidity.validTo}
               readOnly={isPayrollFromFailedInvoices ? !isPayrollFromFailedInvoices : readOnly}
             />
           </Grid>
@@ -84,6 +110,7 @@ class PayrollHeadPanel extends FormPanel {
             <PayrollStatusPicker
               required
               withNull={false}
+              withLabel
               readOnly={readOnly}
               value={!!payroll?.status && payroll.status}
             />
@@ -108,8 +135,10 @@ class PayrollHeadPanel extends FormPanel {
               label="payroll.dateValidFrom"
               required
               value={payroll.dateValidFrom ? payroll.dateValidFrom : null}
+              minDate={payroll?.paymentCycle?.startDate}
+              maxDate={payroll.dateValidTo || payroll?.paymentCycle?.endDate}
               onChange={(v) => this.updateAttribute('dateValidFrom', v)}
-              readOnly={readOnly}
+              readOnly={readOnly || !payroll?.paymentCycle}
             />
           </Grid>
           <Grid item xs={3} className={classes.item}>
@@ -119,8 +148,10 @@ class PayrollHeadPanel extends FormPanel {
               label="payroll.dateValidTo"
               required
               value={payroll.dateValidTo ? payroll.dateValidTo : null}
+              minDate={payroll.dateValidFrom || payroll?.paymentCycle?.startDate}
+              maxDate={payroll?.paymentCycle?.endDate}
               onChange={(v) => this.updateAttribute('dateValidTo', v)}
-              readOnly={readOnly}
+              readOnly={readOnly || !payroll?.paymentCycle}
             />
           </Grid>
         </Grid>
