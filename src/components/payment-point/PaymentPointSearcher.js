@@ -155,6 +155,7 @@ function PaymentPointSearcher({
       tableTitle={formatMessageWithValues('PaymentPointSearcher.results', { totalCount })}
       headers={headers}
       columnWidths={['28%', '24%', undefined, '112px']}
+      withHorizontalScroll
       itemFormatters={itemFormatters}
       sorts={sorts}
       rowsPerPageOptions={ROWS_PER_PAGE_OPTIONS}
