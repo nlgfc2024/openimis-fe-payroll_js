@@ -395,7 +395,7 @@ function PayrollPage({
       <Form
         key={payrollUuid}
         module="payroll"
-        title={formatMessageWithValues('payrollPage.title', pageTitle(payroll))}
+        title={isEditingExistingPayroll ? 'payrollPage.title' : 'payrollPage.createTitle'}
         titleParams={pageTitle(payroll)}
         openDirty={isPayrollFromFailedInvoices ? true : !payrollUuid}
         benefitPlan={editedPayroll}
@@ -405,6 +405,9 @@ function PayrollPage({
         mandatoryFieldsEmpty={mandatoryFieldsEmpty}
         canSave={canSave}
         save={handleSave}
+        cancel={!isInTask ? back : null}
+        cancelButtonLabel="cancel"
+        saveButtonAlignment="right"
         HeadPanel={PayrollHeadPanel}
         Panels={[PayrollTab]}
         rights={rights}
