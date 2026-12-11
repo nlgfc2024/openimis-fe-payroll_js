@@ -110,6 +110,7 @@ class PayrollHeadPanel extends FormPanel {
             <PayrollStatusPicker
               required
               withNull={false}
+              withLabel
               readOnly={readOnly}
               value={!!payroll?.status && payroll.status}
             />
