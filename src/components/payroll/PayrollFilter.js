@@ -5,6 +5,7 @@ import { FormControlLabel, Grid, Checkbox } from '@material-ui/core';
 import { makeStyles } from '@material-ui/styles';
 
 import {
+  SearchFilterOptions,
   TextInput,
   ControlledField,
   useModulesManager,
@@ -155,7 +156,7 @@ function PayrollFilter({
         module="payroll"
         id="payrollFilter.showHistory"
         field={(
-          <Grid item xs={12} className={classes.item}>
+          <SearchFilterOptions>
             <FormControlLabel
               control={(
                 <Checkbox
@@ -169,11 +170,11 @@ function PayrollFilter({
                     },
                   ])}
                 />
-                )}
+              )}
               label={formatMessage('tooltip.isDeleted')}
             />
-          </Grid>
-          )}
+          </SearchFilterOptions>
+        )}
       />
     </Grid>
   );
