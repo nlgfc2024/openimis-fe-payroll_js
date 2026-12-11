@@ -33,6 +33,17 @@ export const isPaymentPlanActive = (paymentPlan, now = new Date()) => {
   return (!validFrom || validFrom <= today) && (!validTo || validTo >= today);
 };
 
+// Mirrors the backend rule: a payroll's dates lie within its cycle and end on or after they start.
+// Missing dates or cycle are left to the required-field check.
+export const arePayrollDatesWithinPaymentCycle = ({ dateValidFrom, dateValidTo, paymentCycle } = {}) => {
+  if (!dateValidFrom || !dateValidTo || !paymentCycle?.startDate || !paymentCycle?.endDate) return true;
+  const from = String(dateValidFrom).slice(0, 10);
+  const to = String(dateValidTo).slice(0, 10);
+  return from >= String(paymentCycle.startDate).slice(0, 10)
+    && to <= String(paymentCycle.endDate).slice(0, 10)
+    && from <= to;
+};
+
 // Mirrors the backend rule: a payroll's cycle must lie within its plan's validity.
 // Without a cycle or a plan there is nothing to contradict.
 export const isPaymentCycleWithinPaymentPlan = (paymentCycle, paymentPlan) => {

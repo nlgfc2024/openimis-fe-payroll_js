@@ -28,7 +28,8 @@ const styles = (theme) => ({
   },
 });
 
-// A payroll covers exactly its cycle's period (the backend enforces this too).
+// A payroll's period defaults to its cycle's and may be narrowed within it
+// (the backend enforces this too).
 const paymentCycleDates = (paymentCycle) => ({
   dateValidFrom: paymentCycle?.startDate ?? null,
   dateValidTo: paymentCycle?.endDate ?? null,
@@ -133,7 +134,10 @@ class PayrollHeadPanel extends FormPanel {
               label="payroll.dateValidFrom"
               required
               value={payroll.dateValidFrom ? payroll.dateValidFrom : null}
-              readOnly
+              minDate={payroll?.paymentCycle?.startDate}
+              maxDate={payroll.dateValidTo || payroll?.paymentCycle?.endDate}
+              onChange={(v) => this.updateAttribute('dateValidFrom', v)}
+              readOnly={readOnly || !payroll?.paymentCycle}
             />
           </Grid>
           <Grid item xs={3} className={classes.item}>
@@ -143,7 +147,10 @@ class PayrollHeadPanel extends FormPanel {
               label="payroll.dateValidTo"
               required
               value={payroll.dateValidTo ? payroll.dateValidTo : null}
-              readOnly
+              minDate={payroll.dateValidFrom || payroll?.paymentCycle?.startDate}
+              maxDate={payroll?.paymentCycle?.endDate}
+              onChange={(v) => this.updateAttribute('dateValidTo', v)}
+              readOnly={readOnly || !payroll?.paymentCycle}
             />
           </Grid>
         </Grid>
