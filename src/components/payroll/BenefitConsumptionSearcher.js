@@ -7,7 +7,7 @@ import PrintIcon from '@material-ui/icons/Print';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import {
-  Typography, Button,
+  Box, Typography, Button,
 } from '@material-ui/core';
 
 import {
@@ -60,10 +60,8 @@ function BenefitConsumptionSearcher({
     'benefitConsumption.accountNumber',
     'benefitConsumption.accountName',
     'benefitConsumption.bank',
-    'benefitConsumption.photo',
     'benefitConsumption.code',
     'benefitConsumption.dateDue',
-    'benefitConsumption.receipt',
     'benefitConsumption.amount',
     'benefitConsumption.withdrawalFee',
     'benefitConsumption.amountToPay',
@@ -105,10 +103,8 @@ function BenefitConsumptionSearcher({
     (benefitConsumption) => benefitConsumption?.accountNumber,
     (benefitConsumption) => benefitConsumption?.accountName,
     (benefitConsumption) => benefitConsumption?.bank,
-    (benefitConsumption) => benefitConsumption?.photo,
     (benefitConsumption) => benefitConsumption?.code,
     (benefitConsumption) => benefitConsumption?.dateDue,
-    (benefitConsumption) => benefitConsumption?.receipt,
     (benefitConsumption) => benefitConsumption?.amount,
     formatWithdrawalFee,
     (benefitConsumption) => (benefitConsumption?.amountToPay != null
@@ -149,10 +145,8 @@ function BenefitConsumptionSearcher({
     null,
     null,
     null,
-    ['photo', true],
     ['code', true],
     ['dateDue', true],
-    ['receipt', true],
     ['amount', true],
     null,
     null,
@@ -192,7 +186,7 @@ function BenefitConsumptionSearcher({
 
   return (
     <>
-      <div>
+      <Box display="flex" justifyContent="flex-end" mb={1}>
         <Button
           size="small"
           variant="contained"
@@ -205,7 +199,7 @@ function BenefitConsumptionSearcher({
         >
           <Typography variant="subtitle1">Print</Typography>
         </Button>
-      </div>
+      </Box>
       <div>
         <Searcher
           module="payroll"
