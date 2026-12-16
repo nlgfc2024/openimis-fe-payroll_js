@@ -2,7 +2,7 @@ import React from 'react';
 import { injectIntl } from 'react-intl';
 
 import {
-  Accordion, AccordionDetails, AccordionSummary, Typography,
+  Accordion, AccordionDetails, AccordionSummary, Divider, Typography,
 } from '@material-ui/core';
 import { withStyles, withTheme } from '@material-ui/core/styles';
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
@@ -11,7 +11,14 @@ import { formatMessageWithValues, Table } from '@openimis/fe-core';
 import { getPayrollLeftOut } from '../../utils/payroll-utils';
 
 const styles = (theme) => ({
-  item: theme.paper.item,
+  // Sit on the form like the filter sections above it, not as a raised white card.
+  accordion: {
+    backgroundColor: theme.paper.paper.backgroundColor,
+    boxShadow: 'none',
+    '&:before': {
+      display: 'none',
+    },
+  },
   details: {
     flexDirection: 'column',
   },
@@ -24,30 +31,33 @@ function PayrollLeftOutPanel({ intl, classes, jsonExt }) {
   const { count, items } = leftOut;
 
   return (
-    <Accordion className={classes.item}>
-      <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-        <Typography>
-          {formatMessageWithValues(intl, 'payroll', 'payroll.leftOut.title', { count })}
-        </Typography>
-      </AccordionSummary>
-      <AccordionDetails className={classes.details}>
-        {items.length < count && (
-          <Typography variant="caption">
-            {formatMessageWithValues(intl, 'payroll', 'payroll.leftOut.firstListed', { shown: items.length })}
+    <>
+      <Divider />
+      <Accordion className={classes.accordion} square>
+        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+          <Typography variant="subtitle2">
+            {formatMessageWithValues(intl, 'payroll', 'payroll.leftOut.title', { count })}
           </Typography>
-        )}
-        <Table
-          module="payroll"
-          headers={['payroll.leftOut.beneficiary', 'payroll.leftOut.project', 'payroll.leftOut.reason']}
-          items={items}
-          itemFormatters={[
-            (item) => item.beneficiary || '',
-            (item) => item.project || '',
-            (item) => item.reason || '',
-          ]}
-        />
-      </AccordionDetails>
-    </Accordion>
+        </AccordionSummary>
+        <AccordionDetails className={classes.details}>
+          {items.length < count && (
+            <Typography variant="caption">
+              {formatMessageWithValues(intl, 'payroll', 'payroll.leftOut.firstListed', { shown: items.length })}
+            </Typography>
+          )}
+          <Table
+            module="payroll"
+            headers={['payroll.leftOut.beneficiary', 'payroll.leftOut.project', 'payroll.leftOut.reason']}
+            items={items}
+            itemFormatters={[
+              (item) => item.beneficiary || '',
+              (item) => item.project || '',
+              (item) => item.reason || '',
+            ]}
+          />
+        </AccordionDetails>
+      </Accordion>
+    </>
   );
 }
 
