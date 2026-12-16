@@ -40,6 +40,7 @@ function BenefitConsumptionSearcher({
 
   const handlePrint = useReactToPrint({
     documentTitle: `${payrollUuid}`,
+    pageStyle: '@page { size: landscape; margin: 12mm; }',
   });
 
   const fetch = (params) => fetchBenefitConsumptions(modulesManager, params);
